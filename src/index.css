@@ -1,1 +1,8 @@
 @import "tailwindcss";
+@theme{
+  --color-cream:#FBF6F4;
+  --color-rose: #9E4F5C;
+  --color-ink: #1E1B18;
+    --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
