@@ -1,4 +1,5 @@
 import { Col, Row } from "../utils/Grid";
+import DashboardCard from "./DashboardCard";
 
 const Hero = () => {
       const stats = [
@@ -39,8 +40,7 @@ const Hero = () => {
           </div>
         </Col>
         <Col>
-          <></>
-          {/* Right: dashboard */}
+          <DashboardCard/>
         </Col>
       </Row>
     </section>
