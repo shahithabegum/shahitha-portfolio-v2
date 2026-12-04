@@ -7,8 +7,9 @@ const Hero = () => {
     { value: '18', label: 'tools and technologies' },
     { value: 'End to end', label: 'front end to back end' },
   ]
+    const skills = ['⚛ React + TypeScript', '⬢ Node.js · Express', '🗄 SQL · TypeORM', '🧩 Microservices']
   return (
-    <section className="max-w-6xl mx-auto px-4 py-20">
+    <section className="max-w-6xl mx-auto px-4 py-20 overflow-x-clip">
       <Row>
         <Col className="flex flex-col gap-5 items-start">
           <span className="inline-flex items-center gap-2 border border-line bg-white rounded-full px-4 py-1.5 text-sm text-soft">
@@ -16,7 +17,7 @@ const Hero = () => {
             Full stack engineer · Coimbatore, India
             </span>
           <p className="text-soft">Hi, I'm</p>
-        <h1 className="font-display font-bold text-5xl md:text-6xl text-ink whitespace-nowrap">Shahitha Begum</h1>
+        <h1 className="font-display font-bold text-5xl md:text-6xl text-ink whitespace-nowrap">Shahitha  <span className="text-rose">Begum</span></h1>
           <h2 className="font-display font-semibold text-2xl md:text-4xl">
   I build products <em className="text-rose">people trust.</em>
 </h2>
@@ -39,8 +40,21 @@ const Hero = () => {
             ))}
           </div>
         </Col>
-        <Col>
-          <DashboardCard/>
+        <Col className="relative">
+          <div className="max-w-sm mx-auto">
+  <DashboardCard />
+</div>
+           {skills.map((skill, index) => (
+            <span
+              key={skill}
+              className="absolute left-1/2 top-1/2 z-10 animate-chip-cycle"
+              style={{ animationDelay: `${-index * 3}s` }}
+            >
+              <span className="block -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-white border border-line rounded-lg px-3 py-2 text-sm text-ink shadow-lg">
+                {skill}
+              </span>
+            </span>
+          ))}
         </Col>
       </Row>
     </section>
