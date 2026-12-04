@@ -1,5 +1,5 @@
 const Navbar = () => {
-    const links = ['About', 'Experience', 'Skills', 'Contact','Projects']
+    const links = ['About', 'Experience', 'Skills', 'Contact']
   return (
     <header className="bg-cream text-ink sticky top-0 z-30 border-b border-line animate-slide-down">
       <nav className="flex justify-between p-4">
