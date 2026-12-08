@@ -1,3 +1,4 @@
+import { useState ,type MouseEvent} from "react";
 import { Col, Row } from "../utils/Grid";
 import DashboardCard from "./DashboardCard";
 
@@ -8,29 +9,41 @@ const Hero = () => {
     { value: 'End to end', label: 'front end to back end' },
   ]
     const skills = ['⚛ React + TypeScript', '⬢ Node.js · Express', '🗄 SQL · TypeORM', '🧩 Microservices']
+      const [tilt, setTilt] = useState({ x: 0, y: 0 })
+        const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - box.left) / box.width) * 2 - 1
+    const y = ((e.clientY - box.top) / box.height) * 2 - 1
+    setTilt({ x, y })
+  }
   return (
-    <section className="max-w-6xl mx-auto px-4 py-20 overflow-x-clip">
+    <div className="relative isolate overflow-x-clip"
+    onMouseMove={handleMove}
+      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+    >
+      <div className="hero-glow absolute -right-48 -top-48 w-[900px] h-[900px] rounded-full -z-10"></div>
+    <section className="max-w-6xl mx-auto px-6 py-20">
       <Row>
         <Col className="flex flex-col gap-5 items-start">
-          <span className="inline-flex items-center gap-2 border border-line bg-white rounded-full px-4 py-1.5 text-sm text-soft">
+          <span className="inline-flex items-center gap-2 border border-line bg-white rounded-full px-4 py-1.5 text-sm text-soft animate-fade-up [animation-delay:0.1s]">
             <span className="w-2 h-2 rounded-full bg-green-600"></span>
             Full stack engineer · Coimbatore, India
             </span>
-          <p className="text-soft">Hi, I'm</p>
-        <h1 className="font-display font-bold text-5xl md:text-6xl text-ink whitespace-nowrap">Shahitha  <span className="text-rose">Begum</span></h1>
-          <h2 className="font-display font-semibold text-2xl md:text-4xl">
+          <p className="text-soft animate-fade-up [animation-delay:0.2s]">Hi, I'm</p>
+        <h1 className="font-display font-bold text-5xl md:text-6xl text-ink whitespace-nowrap animate-fade-up [animation-delay:0.3s]">Shahitha  <span className="text-rose">Begum</span></h1>
+          <h2 className="font-display font-semibold text-2xl md:text-4xl animate-fade-up [animation-delay:0.45s]">
   I build products <em className="text-rose">people trust.</em>
 </h2>
-        <p className="text-soft text-lg max-w-lg leading-relaxed">
+        <p className="text-soft text-lg max-w-lg leading-relaxed animate-fade-up [animation-delay:0.6s]">
             Full stack engineer who designs and builds fast, reliable web apps
             with React, TypeScript and Node.js, from clean interfaces to solid
             APIs.
           </p>
                     <div className="flex gap-3 mt-2">
-            <button className="bg-ink text-cream px-6 py-3 rounded-lg font-semibold hover:bg-rose transition-colors">View my work →</button>
-            <a href="#" className="border border-line px-6 py-3 rounded-lg font-semibold hover:border-rose hover:text-rose transition-colors">Download résumé</a>
+            <button className="bg-ink text-cream px-6 py-3 rounded-lg font-semibold hover:bg-rose transition-colors animate-fade-up [animation-delay:0.75s]">View my work →</button>
+            <a href="#" className="border border-line px-6 py-3 rounded-lg font-semibold hover:border-rose hover:text-rose transition-colors animate-fade-up [animation-delay:0.75s]">Download résumé</a>
           </div>
-                    <div className="flex gap-6 mt-4 pt-6 border-t border-line">
+                    <div className="flex gap-6 mt-4 pt-6 border-t border-line animate-fade-up [animation-delay:0.9s]">
             {stats.map((stat) => (
               <div key={stat.label} className="flex flex-col pr-6 border-r border-line last:border-r-0">
                 <span className="font-display font-bold text-3xl text-ink whitespace-nowrap">{stat.value}</span>
@@ -40,8 +53,13 @@ const Hero = () => {
             ))}
           </div>
         </Col>
-        <Col className="relative">
-          <div className="max-w-sm mx-auto">
+        <Col className="relative animate-fade-up [animation-delay:0.5s]">
+                  <div
+            className="max-w-sm mx-auto transition-transform duration-300 ease-out"
+            style={{
+              transform: `perspective(1100px) rotateY(${tilt.x * 14}deg) rotateX(${-tilt.y * 8}deg)`,
+            }}
+          >
   <DashboardCard />
 </div>
            {skills.map((skill, index) => (
@@ -58,6 +76,7 @@ const Hero = () => {
         </Col>
       </Row>
     </section>
+    </div>
   );
 };
 
