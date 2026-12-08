@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Intro from './components/Intro'
+import Navbar from './components/Navbar/Navbar'
+import Hero from './components/Hero/Hero'
+import Intro from './components/Intro/Intro'
 
 function App() {
   const [introDone, setIntroDone] = useState(false)

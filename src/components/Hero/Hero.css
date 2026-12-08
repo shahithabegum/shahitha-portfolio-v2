@@ -1,0 +1,31 @@
+/* Hero: background glow, text fade-up, moving skill chips */
+.hero-glow {
+  background:
+    radial-gradient(circle at 40% 40%, rgba(185, 166, 240, 0.45), transparent 60%),
+    radial-gradient(circle at 65% 65%, rgba(143, 224, 214, 0.35), transparent 60%);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes chipCycle {
+    0%, 20%   { transform: translate(-190px, -200px); }
+  25%, 45%  { transform: translate(190px, -210px); }
+  50%, 70%  { transform: translate(200px, 195px); }
+  75%, 95%  { transform: translate(-180px, 205px); }
+  100%      { transform: translate(-190px, -200px); }
+}
+
+/* Smaller laptops (below 1280px): chips move in a smaller circle so they stay on screen */
+@keyframes chipCycleSm {
+  0%, 20%   { transform: translate(-150px, -190px); }
+  25%, 45%  { transform: translate(150px, -200px); }
+  50%, 70%  { transform: translate(155px, 185px); }
+  75%, 95%  { transform: translate(-145px, 195px); }
+  100%      { transform: translate(-150px, -190px); }
+}
+@media (max-width: 1279px) {
+  .chip-orbit { animation-name: chipCycleSm; }
+}

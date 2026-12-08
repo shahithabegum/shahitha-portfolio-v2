@@ -1,3 +1,4 @@
+import "./DashboardCard.css"
 const DashboardCard = () => {
   const tiles = [
     { label: "Users", value: "1,284" },
@@ -39,11 +40,11 @@ const DashboardCard = () => {
         </div>
         <div className="flex items-end gap-1.5 h-20">
           {bars.map((height, index) => (
-            <div
-              key={index}
-              className={`flex-1 rounded-t ${index === 6 ? "bg-rose" : "bg-rose/25"}`}
-              style={{ height: `${height}%` }}
-            ></div>
+          <div
+  key={index}
+  className={`flex-1 rounded-t origin-bottom animate-bar-pulse ${index === 6 ? "bg-rose" : "bg-rose/25"}`}
+  style={{ height: `${height}%`, animationDelay: `${index * -0.3}s` }}
+></div>
           ))}
         </div>
         <div className="flex flex-col gap-2">

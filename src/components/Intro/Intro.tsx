@@ -1,3 +1,4 @@
+import "./Intro.css"
 import { useEffect } from "react"
 
 const Intro = ({ onDone }: { onDone: () => void }) => {
