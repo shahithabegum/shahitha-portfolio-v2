@@ -44,8 +44,8 @@ const Hero = () => {
             APIs.
           </p>
                     <div className="flex flex-wrap gap-3 mt-2">
-            <button className="bg-ink text-cream px-6 py-3 rounded-lg font-semibold whitespace-nowrap hover:bg-rose transition-colors animate-fade-up [animation-delay:0.75s]">View my work →</button>
-            <a href="#" className="border border-line px-6 py-3 rounded-lg font-semibold whitespace-nowrap hover:border-rose hover:text-rose transition-colors animate-fade-up [animation-delay:0.75s]">Download résumé</a>
+            <button onClick={() => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })} className="bg-ink text-cream px-6 py-3 rounded-lg font-semibold whitespace-nowrap hover:bg-rose transition-colors animate-fade-up [animation-delay:0.75s]">View my work →</button>
+            <a href="/Shahitha_Begum_Resume.pdf" download className="border border-line px-6 py-3 rounded-lg font-semibold whitespace-nowrap hover:border-rose hover:text-rose transition-colors animate-fade-up [animation-delay:0.75s]">Download résumé</a>
           </div>
                     <div className="flex gap-3 sm:gap-4 md:gap-6 mt-4 pt-6 border-t border-line animate-fade-up [animation-delay:0.9s]">
             {stats.map((stat) => (

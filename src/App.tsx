@@ -4,11 +4,17 @@ import Hero from './components/Hero/Hero'
 import Intro from './components/Intro/Intro'
 
 function App() {
-  const [introDone, setIntroDone] = useState(false)
+  // Intro once per browser session: if already seen, start with introDone = true
+  const [introDone, setIntroDone] = useState(() => sessionStorage.getItem('introSeen') === 'yes')
+
+  const finishIntro = () => {
+    sessionStorage.setItem('introSeen', 'yes')
+    setIntroDone(true)
+  }
 
   return (
     <>
-      {!introDone && <Intro onDone={() => setIntroDone(true)} />}
+      {!introDone && <Intro onDone={finishIntro} />}
 
       {introDone && (
         <>

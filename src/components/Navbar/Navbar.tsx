@@ -19,7 +19,7 @@ const Navbar = () => {
               {link}
             </button>
           ))}
-          <a href="#" className="bg-aqua text-aubergine px-4 py-2 rounded-full font-semibold hover:scale-110 transition-transform duration-300">Resume ↓</a>
+          <a href="/Shahitha_Begum_Resume.pdf" download className="bg-aqua text-aubergine px-4 py-2 rounded-full font-semibold hover:scale-110 transition-transform duration-300">Resume ↓</a>
         </div>
 
         {/* Phone: ☰ button */}
@@ -44,7 +44,7 @@ const Navbar = () => {
                 {link}
               </button>
             ))}
-            <a href="#" className="mt-2 text-center bg-aqua text-aubergine px-4 py-3 rounded-xl font-semibold">Resume ↓</a>
+            <a href="/Shahitha_Begum_Resume.pdf" download className="mt-2 text-center bg-aqua text-aubergine px-4 py-3 rounded-xl font-semibold">Resume ↓</a>
           </div>
         )}
       </nav>
