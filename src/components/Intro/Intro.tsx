@@ -22,7 +22,7 @@ const Intro = ({ onDone }: { onDone: () => void }) => {
       ))}
 
       <div
-    className="absolute inset-0 bg-[#CFE9F0]"
+    className="absolute inset-0 bg-[#DCD2F7]"
         style={{ animation: 'pinkFlash 0.7s ease 1.9s both' }}
       ></div>
     </div>

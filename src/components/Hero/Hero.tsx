@@ -22,7 +22,10 @@ const Hero = () => {
     onMouseMove={handleMove}
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
     >
-      <div className="hero-glow absolute -right-48 -top-48 w-[900px] h-[900px] rounded-full -z-10"></div>
+      {/* Aurora: 3 soft colour orbs slowly drifting behind the hero */}
+      <div className="orb w-[460px] h-[460px] bg-[#B9A6F0] -top-32 -right-24"></div>
+      <div className="orb orb-2 w-[360px] h-[360px] bg-[#D3C4F7] top-48 right-48"></div>
+      <div className="orb orb-3 w-[320px] h-[320px] bg-[#C7B2EE] -bottom-24 -left-24"></div>
     <section className="max-w-6xl mx-auto px-6 py-12 md:py-20">
       <Row>
         <Col className="flex flex-col gap-5 items-start">

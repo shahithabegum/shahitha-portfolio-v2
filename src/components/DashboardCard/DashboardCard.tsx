@@ -11,7 +11,7 @@ const DashboardCard = () => {
     { name: "API performance update", status: "In progress", done: false },
   ];
   return (
-    <div className="bg-white border border-line rounded-2xl shadow-xl overflow-hidden">
+    <div className="bg-white/80 backdrop-blur-md border border-white/70 rounded-2xl shadow-2xl shadow-[#4B3683]/20 overflow-hidden">
       <div className="flex items-center gap-1.5 px-4 py-3 bg-cream border-b border-line">
         <span className="w-2.5 h-2.5 rounded-full bg-red-300"></span>
         <span className="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
